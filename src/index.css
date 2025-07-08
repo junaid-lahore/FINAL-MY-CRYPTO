@@ -1,0 +1,442 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* Futuristic Neon Theme - Root variables */
+    --background: 225 71% 3%;
+    --foreground: 200 100% 95%;
+
+    --card: 225 61% 5%;
+    --card-foreground: 200 100% 95%;
+
+    --popover: 225 61% 5%;
+    --popover-foreground: 200 100% 95%;
+
+    --primary: 193 100% 50%;
+    --primary-foreground: 225 71% 3%;
+
+    --secondary: 225 39% 10%;
+    --secondary-foreground: 200 100% 95%;
+
+    --muted: 225 39% 10%;
+    --muted-foreground: 200 20% 70%;
+
+    --accent: 193 100% 50%;
+    --accent-foreground: 225 71% 3%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 200 100% 95%;
+
+    --success: 120 100% 50%;
+    --success-foreground: 225 71% 3%;
+
+    --border: 225 39% 15%;
+    --input: 225 39% 15%;
+    --ring: 193 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom futuristic theme colors */
+    --futuristic-black: 225 71% 3%;
+    --futuristic-dark: 225 61% 5%;
+    --futuristic-gray: 225 39% 10%;
+    --futuristic-cyan: 193 100% 50%;
+    --futuristic-cyan-dark: 193 100% 40%;
+    --futuristic-purple: 271 100% 50%;
+    --futuristic-blue: 217 100% 50%;
+    --futuristic-text: 200 100% 95%;
+    --futuristic-text-muted: 200 20% 70%;
+    --futuristic-glow: 193 100% 50%;
+  }
+
+  .dark {
+    /* Futuristic dark theme - enhanced values */
+    --background: 225 71% 3%;
+    --foreground: 200 100% 95%;
+
+    --card: 225 61% 5%;
+    --card-foreground: 200 100% 95%;
+
+    --popover: 225 61% 5%;
+    --popover-foreground: 200 100% 95%;
+
+    --primary: 193 100% 50%;
+    --primary-foreground: 225 71% 3%;
+
+    --secondary: 225 39% 10%;
+    --secondary-foreground: 200 100% 95%;
+
+    --muted: 225 39% 10%;
+    --muted-foreground: 200 20% 70%;
+
+    --accent: 193 100% 50%;
+    --accent-foreground: 225 71% 3%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 200 100% 95%;
+
+    --success: 120 100% 50%;
+    --success-foreground: 225 71% 3%;
+
+    --border: 225 39% 15%;
+    --input: 225 39% 15%;
+    --ring: 193 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Prevent horizontal scrolling */
+    overflow-x: hidden;
+    /* Smooth scrolling for mobile */
+    scroll-behavior: smooth;
+    /* Improve text rendering on mobile */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Roboto",
+      "Oxygen",
+      "Ubuntu",
+      "Cantarell",
+      "Fira Sans",
+      "Droid Sans",
+      "Helvetica Neue",
+      sans-serif;
+
+    /* Prevent horizontal scrolling */
+    overflow-x: hidden;
+    /* Better font rendering on mobile */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      /* Improve touch responsiveness */
+      touch-action: manipulation;
+      /* Prevent zoom on focus for iOS */
+      -webkit-text-size-adjust: 100%;
+    }
+  }
+
+  /* Smooth transitions for interactive elements */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Mobile-optimized button styles */
+  @media (max-width: 768px) {
+    button {
+      min-height: 44px;
+      font-size: 16px; /* Prevent zoom on iOS */
+      border-radius: 8px;
+      padding: 12px 16px;
+      touch-action: manipulation;
+    }
+
+    /* Larger touch targets for mobile */
+    button:not(.compact) {
+      min-height: 48px;
+      padding: 14px 20px;
+    }
+
+    /* Mobile input optimization */
+    input,
+    select,
+    textarea {
+      min-height: 44px;
+      font-size: 16px; /* Prevent zoom on iOS */
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    /* Larger input fields for better usability */
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="number"] {
+      min-height: 48px;
+      padding: 14px 16px;
+    }
+  }
+
+  /* Touch device optimizations */
+  @media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .hover-only:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Add touch feedback */
+    button:active,
+    .touch-active:active {
+      transform: scale(0.98);
+      transition: transform 0.1s ease;
+    }
+
+    /* Larger touch targets */
+    a,
+    button,
+    [role="button"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Futuristic glow effects */
+  .neon-glow {
+    box-shadow:
+      0 0 10px hsl(var(--futuristic-cyan)),
+      0 0 20px hsl(var(--futuristic-cyan)),
+      0 0 30px hsl(var(--futuristic-cyan));
+  }
+
+  .neon-text {
+    text-shadow:
+      0 0 10px hsl(var(--futuristic-cyan)),
+      0 0 20px hsl(var(--futuristic-cyan));
+  }
+
+  /* Futuristic grid pattern */
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Custom scrollbar for futuristic theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--futuristic-cyan)),
+      hsl(var(--futuristic-blue))
+    );
+    border-radius: 4px;
+    box-shadow: 0 0 5px hsl(var(--futuristic-cyan));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--futuristic-purple)),
+      hsl(var(--futuristic-cyan))
+    );
+    box-shadow: 0 0 10px hsl(var(--futuristic-cyan));
+  }
+
+  /* Futuristic button hover effects */
+  .futuristic-button:hover {
+    box-shadow:
+      0 0 15px hsl(var(--futuristic-cyan)),
+      inset 0 0 15px rgba(0, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Animated border effect */
+  @keyframes neon-pulse {
+    0%,
+    100% {
+      box-shadow:
+        0 0 5px hsl(var(--futuristic-cyan)),
+        0 0 10px hsl(var(--futuristic-cyan));
+    }
+    50% {
+      box-shadow:
+        0 0 10px hsl(var(--futuristic-cyan)),
+        0 0 20px hsl(var(--futuristic-cyan)),
+        0 0 30px hsl(var(--futuristic-cyan));
+    }
+  }
+
+  .neon-pulse {
+    animation: neon-pulse 2s ease-in-out infinite alternate;
+  }
+
+  /* Scrolling animation for ticker */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  /* Dashboard-inspired glass morphism */
+  .glass-card {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 255, 255, 0.1);
+  }
+
+  /* Enhanced particle system */
+  .particle-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Trading card animations - Mobile optimized */
+  .trading-card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .trading-card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  /* Mobile-specific hover effects */
+  @media (hover: none) and (pointer: coarse) {
+    .trading-card-hover:hover {
+      transform: none;
+    }
+
+    .trading-card-hover:active {
+      transform: scale(0.98);
+      transition: transform 0.1s ease;
+    }
+  }
+
+  /* Mobile-first responsive utilities */
+  .mobile-container {
+    @apply px-4 mx-auto;
+    max-width: 100vw;
+  }
+
+  .mobile-full-bleed {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  /* Touch-friendly interactive elements */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    @apply flex items-center justify-center;
+  }
+
+  /* Mobile keyboard safe areas */
+  .mobile-input-safe {
+    @media (max-width: 768px) {
+      padding-bottom: env(keyboard-inset-height, 0px);
+    }
+  }
+
+  /* Prevent text zoom on mobile */
+  .no-text-zoom {
+    @media (max-width: 768px) {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+  }
+
+  /* Mobile-optimized card spacing */
+  .mobile-card-grid {
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 641px) and (max-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    @media (min-width: 1025px) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  /* Safe area insets for notched devices */
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Mobile image optimization */
+  .responsive-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: cover;
+    loading: lazy;
+  }
+
+  /* Mobile text optimization */
+  .mobile-readable-text {
+    @media (max-width: 768px) {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+
+  /* Floating animations */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+    66% {
+      transform: translateY(5px) rotate(-1deg);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Enhanced glow effects */
+  .enhanced-glow {
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.4));
+  }
+
+  .enhanced-glow:hover {
+    filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.6));
+  }
+}
